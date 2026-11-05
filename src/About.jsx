@@ -346,7 +346,7 @@ export default function About() {
         icon.style.opacity = String(present * twinkle * clutter);
       });
 
-      const titleIn = rise(smoothstep(0, 0.1, progress));
+      const titleIn = rise(clamp((view - aboutTop) / (view * 0.4), 0, 1));
       title.style.opacity = String(titleIn);
       title.style.transform = `translateY(${mix(16, 0, titleIn)}px)`;
       const copyIn = rise(smoothstep(0.78, 0.9, progress));

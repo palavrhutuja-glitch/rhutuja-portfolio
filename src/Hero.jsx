@@ -4,8 +4,14 @@ const LINKS = [
   { label: "Home", href: "#top" },
   { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
-  { label: "Resume", href: "#resume" },
+  { label: "Resume", href: "/resume.pdf", external: true },
 ];
+
+function goToSection(event, link) {
+  if (link.external) return;
+  event.preventDefault();
+  document.querySelector(link.href)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 function overlapArea(a, b) {
   const width = Math.min(a.right, b.right) - Math.max(a.left, b.left);
@@ -370,14 +376,25 @@ export default function Hero() {
 
           <nav className="nav-links" aria-label="Primary">
             {LINKS.map((link) => (
-              <a key={link.label} href={link.href}>
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noreferrer" : undefined}
+                onClick={(event) => goToSection(event, link)}
+              >
                 {link.label}
               </a>
             ))}
           </nav>
 
           <div className="nav-end">
-            <a className="cta" href="#contact">
+            <a
+              className="cta"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=palavrhutuja27@gmail.com"
+              target="_blank"
+              rel="noreferrer"
+            >
               Get in touch
             </a>
             <button
@@ -396,7 +413,16 @@ export default function Hero() {
           {menuOpen && (
             <nav className="mobile-menu" id="mobile-menu" aria-label="Mobile">
               {LINKS.map((link) => (
-                <a key={link.label} href={link.href} onClick={() => setMenuOpen(false)}>
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noreferrer" : undefined}
+                  onClick={(event) => {
+                    goToSection(event, link);
+                    setMenuOpen(false);
+                  }}
+                >
                   {link.label}
                 </a>
               ))}

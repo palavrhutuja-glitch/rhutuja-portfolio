@@ -79,7 +79,7 @@ function buildPoints(stage) {
 
 function contentRail(width) {
   const narrow = width <= 800;
-  const face = narrow ? 72 : 84;
+  const face = narrow ? 60 : 84;
   const gutter = narrow ? 24 : 64;
   const frame = Math.min(width - gutter * 2, 960);
   const frameRight = (width - frame) / 2 + frame;
@@ -135,7 +135,7 @@ export default function Hero() {
       if (!bubbleRef.current || !path.getTotalLength()) return;
       const bubble = bubbleRef.current.querySelector(".bubble");
       const mobile = window.matchMedia("(max-width: 800px)").matches;
-      const faceSize = mobile ? 72 : 84;
+      const faceSize = mobile ? 60 : 84;
       const width = stage.clientWidth;
       const height = stage.clientHeight;
       const total = path.getTotalLength();
@@ -176,7 +176,8 @@ export default function Hero() {
       if (mobile) {
         const sideLeft = faceLeft - bubbleWidth - 12;
         const left = sideLeft >= 12 ? sideLeft : faceRight + 12;
-        const top = clamp(faceTop - 4, 12, Math.max(12, height - bubbleHeight - 12));
+        const aboveHead = faceTop - bubbleHeight - 6;
+        const top = clamp(aboveHead, 12, Math.max(12, height - bubbleHeight - 12));
         bubbleRef.current.style.left = `${clamp(left, 12, Math.max(12, width - bubbleWidth - 12))}px`;
         bubbleRef.current.style.top = `${top}px`;
         bubbleRef.current.dataset.tail = sideLeft >= 12 ? "right" : "left";
@@ -270,7 +271,7 @@ export default function Hero() {
       const points = buildPoints(stage);
       pointsRef.current = points;
       const mobile = window.matchMedia("(max-width: 800px)").matches;
-      const faceSize = mobile ? 72 : 84;
+      const faceSize = mobile ? 60 : 84;
 
       path.setAttribute("d", roundedPath(points, mobile ? 12 : 36));
       dotRef.current.setAttribute("cx", points[0].x);

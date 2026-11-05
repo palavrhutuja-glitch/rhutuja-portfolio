@@ -180,7 +180,7 @@ function placeNote({ note, cards, section, faceTop, faceCenter, faceSize, narrow
 
 function contentRail(width) {
   const narrow = width <= 800;
-  const face = narrow ? 72 : 84;
+  const face = narrow ? 60 : 84;
   const gutter = narrow ? 24 : 64;
   const frame = Math.min(width - gutter * 2, 960);
   const frameRight = (width - frame) / 2 + frame;
@@ -200,12 +200,15 @@ export default function Projects() {
     let frame = 0;
     let shown = "";
     let landed = -1;
+    let contentIn = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const place = () => {
       const cards = [...section.querySelectorAll(".project-card")];
       const first = cards[0];
       const last = cards[cards.length - 1];
       const inner = section.querySelector(".projects-inner");
+      if (!contentIn && section.getBoundingClientRect().top < window.innerHeight * 0.78) contentIn = true;
+      inner.classList.toggle("is-in", contentIn);
       const heroFace = document.querySelector(".hero .face-rider");
       const view = window.innerHeight;
       const scrollY = window.scrollY;
@@ -214,7 +217,7 @@ export default function Projects() {
       const path = document.querySelector(".trail-path");
       const stage = document.querySelector(".stage");
       const narrow = section.clientWidth <= 800;
-      const faceSize = narrow ? 72 : 84;
+      const faceSize = narrow ? 60 : 84;
       let lineX = contentRail(section.clientWidth);
       if (path && stage && path.getTotalLength()) {
         const end = path.getPointAtLength(path.getTotalLength());

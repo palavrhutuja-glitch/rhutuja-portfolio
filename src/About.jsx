@@ -101,6 +101,7 @@ export default function About() {
     const paragraphs = [...copy.querySelectorAll("p")];
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
+    let settled = 0;
 
     const place = (now) => {
       const width = pin.clientWidth;
@@ -113,13 +114,21 @@ export default function About() {
 
       const widthScale = (width * 0.96) / (narrow ? 500 : 620);
       const sceneScale = clamp(widthScale, narrow ? 0.42 : 0.85, narrow ? 1.15 : 3.2);
-      const portraitWidth = 170 * sceneScale;
+      const portraitWidth = 170 * sceneScale * 0.88;
       const portraitHeight = portraitWidth;
       const row = title.parentElement;
-      const textBottom = row.offsetTop + row.offsetHeight;
-      const gap = narrow ? 28 : 36;
-      const fitted = textBottom + gap + portraitHeight * 0.9;
-      const pinHeight = Math.min(Math.round(fitted), window.innerHeight);
+      const copyBottom = row.offsetTop + row.offsetHeight;
+      const gap = narrow ? 16 : 28;
+      const lottieScale = portraitWidth / 620;
+      const lottieH = 1080 * lottieScale;
+      const lottieW = 1920 * lottieScale;
+      // The frame is mostly empty above the drawing. Size the blue box to the
+      // copy plus her figure, and seat the animation on the bottom of that box.
+      // Once the wave has settled she is smaller, so the box tightens with her.
+      const haloRoom = narrow ? 16 : 36;
+      const figure = portraitHeight * mix(1, 0.86, settled);
+      const pinHeight = Math.round(copyBottom + gap + haloRoom + figure);
+      const lottieTop = pinHeight - lottieH;
       pin.style.height = `${pinHeight}px`;
       const height = pin.clientHeight;
       const faceSize = narrow ? 60 : 84;
@@ -155,6 +164,7 @@ export default function About() {
       const grow = smoothstep(0.16, 0.72, reveal);
       const haloSpan = Math.max(1, view * 2.2);
       const haloClock = reduced ? 1 : clamp((past - revealSpan * 0.75) / haloSpan, 0, 1);
+      settled = smoothstep(0.4, 0.85, haloClock);
       const slide = smoothstep(0.58, 0.8, haloClock);
       const anchorX = mix(emergeX, portraitWidth * 0.5 + width * 0.04, slide);
       const anchorY = restingFaceY;
@@ -178,10 +188,9 @@ export default function About() {
       portrait.style.transform = `translate(${anchorX}px, ${anchorY}px) translate(-50%, -36%) scale(${portraitScale})`;
       const handoff = smoothstep(0, 0.1, haloClock);
       portrait.style.opacity = String((ride >= 0.999 ? become : 0) * (1 - handoff));
-      const lottieScale = portraitWidth / 620;
-      stage.style.width = `${1920 * lottieScale}px`;
-      stage.style.height = `${1080 * lottieScale}px`;
-      stage.style.transform = `translate(${width / 2 - 960 * lottieScale}px, ${height - 1080 * lottieScale}px)`;
+      stage.style.width = `${lottieW}px`;
+      stage.style.height = `${lottieH}px`;
+      stage.style.transform = `translate(${width / 2 - 960 * lottieScale}px, ${lottieTop}px)`;
       stage.style.opacity = String(ride >= 0.999 ? handoff : 0);
       halo.goToAndStop(reduced ? 330 : haloClock * 330, true);
 

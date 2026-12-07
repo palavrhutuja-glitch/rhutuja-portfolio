@@ -187,7 +187,7 @@ function contentRail(width) {
   return frameRight - face / 2 - (narrow ? 12 : 20);
 }
 
-export default function Projects() {
+export default function Projects({ onOpen }) {
   const sectionRef = useRef(null);
   const faceRef = useRef(null);
   const noteRef = useRef(null);
@@ -435,7 +435,12 @@ export default function Projects() {
 
         <div className="project-list">
           {PROJECTS.map((project) => (
-            <article key={project.id} id={project.id} className="project-card">
+            <article
+              key={project.id}
+              id={project.id}
+              className={project.id === "circolife" ? "project-card is-linked" : "project-card"}
+              onClick={project.id === "circolife" ? () => onOpen?.(project.id) : undefined}
+            >
               <div className="project-media">
                 <img src={project.image} alt="" />
               </div>
@@ -447,7 +452,14 @@ export default function Projects() {
                   ))}
                 </ul>
                 <p>{project.body}</p>
-                <button className="case-study" type="button">
+                <button
+                  className="case-study"
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    if (project.id === "circolife") onOpen?.(project.id);
+                  }}
+                >
                   View case study
                   <span aria-hidden="true">→</span>
                 </button>

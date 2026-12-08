@@ -8,6 +8,12 @@
   --font-body: Manrope, sans-serif;
 }
 
+@media (max-width: 1100px) {
+  :root {
+    --pad: clamp(32px, 6vw, 56px);
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -647,10 +653,10 @@ button:focus-visible {
 
 .study-header h1 {
   margin: 0;
-  max-width: 16ch;
+  max-width: none;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(48px, 5vw, 68px);
+  font-size: clamp(40px, 4.8vw, 64px);
   letter-spacing: -0.03em;
   line-height: 0.95;
 }
@@ -662,6 +668,52 @@ button:focus-visible {
   color: rgba(67, 48, 46, 0.72);
 }
 
+.study-facts {
+  margin: clamp(32px, 5vh, 48px) 0 0;
+  border: 1px solid rgba(67, 48, 46, 0.14);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.study-facts div {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(67, 48, 46, 0.1);
+}
+
+.study-facts div:last-child {
+  border-bottom: 0;
+}
+
+.study-facts dt {
+  flex: 0 0 9.75rem;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.study-facts dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(67, 48, 46, 0.82);
+}
+
+@media (max-width: 640px) {
+  .study-facts div {
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+  }
+
+  .study-facts dt {
+    flex-basis: auto;
+  }
+}
+
 .study-block {
   margin-top: clamp(48px, 7vh, 80px);
 }
@@ -669,8 +721,9 @@ button:focus-visible {
 .study-block h2,
 .study-block h3,
 .study-block p,
-.study-block ul {
-  max-width: 40rem;
+.study-block li {
+  max-width: none;
+  text-wrap: pretty;
 }
 
 .study-block h2 {
@@ -701,11 +754,23 @@ button:focus-visible {
   margin: clamp(28px, 4vh, 44px) 0 0;
 }
 
+.study-shot {
+  display: flex;
+  justify-content: center;
+}
+
 .study-shot img,
 .study-compare img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: 100svh;
+  object-fit: contain;
+}
+
+.study-compare img {
+  max-height: calc(100svh - 120px);
 }
 
 .study-compare {
@@ -746,10 +811,15 @@ button:focus-visible {
 .study-block p,
 .study-block li {
   margin: 16px 0 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
   color: rgba(67, 48, 46, 0.78);
+}
+
+.study-block strong {
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .study-block ul {
@@ -1212,7 +1282,19 @@ button:focus-visible {
 
 @media (max-width: 800px) {
   .study-header h1 {
-    font-size: clamp(40px, 11vw, 52px);
+    font-size: clamp(34px, 8.4vw, 48px);
+  }
+
+  .study-compare {
+    padding: 16px 8px 10px;
+  }
+
+  .study-shot img {
+    max-height: 100svh;
+  }
+
+  .study-compare img {
+    max-height: calc(100svh - 96px);
   }
 
   .study-row-2,

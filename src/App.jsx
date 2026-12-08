@@ -3,6 +3,7 @@ import Hero from "./Hero.jsx";
 import Projects from "./Projects.jsx";
 import About from "./About.jsx";
 import Circolife from "./Circolife.jsx";
+import JustGoFix from "./JustGoFix.jsx";
 
 export default function App() {
   const [study, setStudy] = useState(null);
@@ -28,6 +29,10 @@ export default function App() {
 
   if (study === "circolife") {
     return <Circolife onBack={() => setStudy(null)} />;
+  }
+
+  if (study === "justgofix") {
+    return <JustGoFix onBack={() => setStudy(null)} />;
   }
 
   return (

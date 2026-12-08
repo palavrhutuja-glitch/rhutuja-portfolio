@@ -1,19 +1,20 @@
 import { useState } from "react";
 
-function Shot({ src, alt }) {
+function Shot({ src, alt, zoom = true }) {
   return (
-    <figure className="study-shot">
+    <figure className={zoom ? "study-shot is-zoom" : "study-shot"}>
       <img src={src} alt={alt} />
     </figure>
   );
 }
 
-function FlowCompare({ newSrc, oldSrc, newAlt, oldAlt }) {
+function FlowCompare({ newSrc, oldSrc, newAlt, oldAlt, zoom = true }) {
   const [flow, setFlow] = useState("new");
   const showingNew = flow === "new";
+  const zoomClass = zoom === "narrow" ? "is-narrow" : zoom ? "is-zoom" : "";
 
   return (
-    <figure className="study-compare">
+    <figure className={`study-compare ${zoomClass}`}>
       <div className="flow-switch" role="group" aria-label="Version">
         <button
           type="button"
@@ -50,16 +51,17 @@ export default function Circolife({ onBack }) {
           <h1>Circolife — From device monitor to operational command center</h1>
         </header>
 
-        <Shot src="/images/circolife/cover.png" alt="AC fleet control at scale" />
+        <Shot src="/images/circolife/cover.png" alt="AC fleet control at scale" zoom={false} />
 
         <section className="study-block">
           <h2>Overview</h2>
           <p>
-            As Circolife expanded from small-business customers to enterprise clients managing 50+ ACs across multiple locations, the existing app experience began to break down. This redesign created a scalable operational foundation for large device fleets, separate spaces for managing devices and viewing analytics, plus bulk actions that work across dozens of ACs at once.
+            As Circolife expanded from small-business customers to enterprise clients managing 50+ ACs across multiple locations, the existing app experience began to break down. <strong>This redesign created a scalable operational foundation for large device fleets, separate spaces for managing devices and viewing analytics, plus bulk actions that work across dozens of ACs at once.</strong>
           </p>
         </section>
 
         <FlowCompare
+          zoom="narrow"
           newSrc="/images/circolife/overview-new.png?v=2"
           oldSrc="/images/circolife/overview-old.png?v=2"
           newAlt="Home Screen"
@@ -80,12 +82,12 @@ export default function Circolife({ onBack }) {
           <p>
             The analytics section existed, but it didn't show anything useful. No bill impact, no CO2 data. Stakeholders wanted something that could show real business value, not just raw numbers.
           </p>
-          <p>Sales and support had flagged all three multiple times before the redesign brief existed.</p>
+          <p><strong>Sales and support had flagged all three multiple times before the redesign brief existed.</strong></p>
           <p>From here, three operator jobs became clear:</p>
           <ul>
-            <li>Monitor operations: check status fast</li>
-            <li>Manage at scale: organize and control large device fleets</li>
-            <li>Analyze performance: understand usage and business value over time</li>
+            <li><strong>Monitor operations:</strong> check status fast</li>
+            <li><strong>Manage at scale:</strong> organize and control large device fleets</li>
+            <li><strong>Analyze performance:</strong> understand usage and business value over time</li>
           </ul>
         </section>
 
@@ -95,9 +97,9 @@ export default function Circolife({ onBack }) {
             The biggest decision in this project was the information architecture.
           </p>
           <p>
-            The CDO's original structure had three sections: Home, Analytics and Service. It looked fine on paper, but it had one gap. There was no dedicated space for device management. So everything operational sat inside Home, and Home ended up doing three jobs at once: monitoring, management and navigation. That works for a small fleet. It breaks down as the fleet grows.
+            The CDO's original structure had three sections: <strong>Home, Analytics and Service</strong>. It looked fine on paper, but it had one gap. There was no dedicated space for device management. So everything operational sat inside Home, and Home ended up doing three jobs at once: monitoring, management and navigation. That works for a small fleet. It breaks down as the fleet grows.
           </p>
-          <p>I proposed a four section model instead: Home, Devices, Analytics and Profile.</p>
+          <p><strong>I proposed a four section model instead: Home, Devices, Analytics and Profile.</strong></p>
           <p>
             The main change was pulling device management out into its own section. This gave operators a dedicated space to manage their fleet, one that could scale without piling more weight onto the home screen.
           </p>
@@ -122,7 +124,7 @@ export default function Circolife({ onBack }) {
             <li>Creating a dedicated Devices section entirely separate from Home</li>
           </ul>
           <p>
-            The dedicated Devices section was chosen as it created a hard separation between monitoring (Home) and management (Devices). This made navigation predictable and ensured the product could scale to hundreds of devices without requiring structural redesign later.
+            The dedicated Devices section was chosen as it created a hard separation between monitoring (Home) and management (Devices). <strong>This made navigation predictable and ensured the product could scale to hundreds of devices without requiring structural redesign later.</strong>
           </p>
           <FlowCompare
             newSrc="/images/circolife/decision-1-new.png?v=2"
@@ -141,7 +143,7 @@ export default function Circolife({ onBack }) {
             <li>A hierarchy organised around physical locations</li>
           </ul>
           <p>
-            Flat lists work well when users know what they're looking for. Enterprise operators don't, they think in terms of "the second floor of Site B" not "device ID 0047." Location-based grouping maps directly to how operators mentally model their environment.
+            Flat lists work well when users know what they're looking for. <strong>Enterprise operators don't, they think in terms of "the second floor of Site B" not "device ID 0047."</strong> Location-based grouping maps directly to how operators mentally model their environment.
           </p>
           <p>
             Devices were organised under location headers, with devices nested within each site. This gave operators instant spatial context and made site-level actions a natural next step.
@@ -153,13 +155,13 @@ export default function Circolife({ onBack }) {
             Managing large fleets needs two different kinds of control. Combining them into one pattern would have mixed up two very different operator intents.
           </p>
           <p>
-            On Home, a location dropdown lets operators pick one or several sites and apply group actions across all of them at once, like turning on an entire building or switching mode across floors. This is broad, fast, fleet-wide control.
+On Home, a location dropdown lets operators pick one or several sites and apply group actions across all of them at once, like turning on an entire building or switching mode across floors. This is broad, fast, fleet-wide control.
           </p>
           <p>
-            On Devices, each location header has a menu for location-level settings, like self clean, temperature lock and scheduling. These settings cascade down to every device at that location, no need to touch each one.
+On Devices, each location header has a menu for location-level settings, like self clean, temperature lock and scheduling. These settings cascade down to every device at that location, no need to touch each one.
           </p>
           <p>
-            Keeping these separate was intentional. Fleet-wide actions belong on Home, where operators are already scanning status. Site-level settings belong on Devices, where operators are already in management mode. Same bulk idea, two different scopes, two different contexts.
+            Keeping these separate was intentional. <strong>Fleet-wide actions belong on Home, where operators are already scanning status. Site-level settings belong on Devices, where operators are already in management mode.</strong> Same bulk idea, two different scopes, two different contexts.
           </p>
           <Shot src="/images/circolife/decision-3-home.png" alt="Home location selection and Control Hub" />
           <Shot src="/images/circolife/decision-3-devices.png" alt="Group action on a location" />
@@ -195,7 +197,7 @@ export default function Circolife({ onBack }) {
         <section className="study-block">
           <h2>Validation approach</h2>
           <p>
-            This project was delivered without formal user research. So decisions had to be grounded in whatever internal signal was already available.
+            <strong>This project was delivered without formal user research. So decisions had to be grounded in whatever internal signal was already available.</strong>
           </p>
           <p>
             Design decisions came from three sources: sales call patterns that pointed to enterprise blockers, support ticket analysis that revealed recurring device management friction, and competitive analysis of enterprise IoT and facility management products.
@@ -208,33 +210,33 @@ export default function Circolife({ onBack }) {
         <section className="study-block">
           <h2>Key learnings</h2>
           <p>
-            Operational efficiency over visual novelty. In B2B products, bulk controls and predictable navigation matter more than polish. The decisions with the biggest impact here were structural, not visual.
+            <strong>Operational efficiency over visual novelty.</strong> In B2B products, bulk controls and predictable navigation matter more than polish. The decisions with the biggest impact here were structural, not visual.
           </p>
           <p>
-            Design for scale, not average cases. Something that works for five devices can break at fifty. The IA and the bulk interaction model were both designed by asking "does this still work at 200 devices?" first.
+            <strong>Design for scale, not average cases.</strong> Something that works for five devices can break at fifty. The IA and the bulk interaction model were both designed by asking "does this still work at 200 devices?" first.
           </p>
           <p>
-            Stakeholder insight is a legitimate design input. With no direct user access, sales and support teams provided high-signal, documented pain points. The key is treating that input critically, identifying the pattern across multiple reports rather than building to the loudest single request.
+            <strong>Stakeholder insight is a legitimate design input.</strong> With no direct user access, sales and support teams provided high-signal, documented pain points. The key is treating that input critically, identifying the pattern across multiple reports rather than building to the loudest single request.
           </p>
           <p>
-            Pushing back on structure matters. Moving from three sections to four was the decision that made everything else make sense. Making that case to the CDO early, with a concrete scenario rather than an abstract argument, was the most impactful design contribution on this project.
+            <strong>Pushing back on structure matters.</strong> Moving from three sections to four was the decision that made everything else make sense. Making that case to the CDO early, with a concrete scenario rather than an abstract argument, was the most impactful design contribution on this project.
           </p>
         </section>
 
         <section className="study-block">
           <h2>In production</h2>
           <p>
-            Two months after launch, the app shows strong, steady usage across 4,640 unique users. Operators now average 4.0 minutes per session across 5.70 screens, up from about 3.3 minutes before the redesign.
+            Two months after launch, the app shows strong, steady usage across <strong>4,640 unique users</strong>. Operators now average <strong>4.0 minutes per session</strong> across <strong>5.70 screens</strong>, up from about <strong>3.3 minutes</strong> before the redesign.
           </p>
           <p>
             Screen usage matches the intended architecture. Home, Devices and AC controls are the three most visited screens, in that order, which confirms operators are using the product the way it was designed.
           </p>
           <p>
-            The most telling number: Group AC Power ON/OFF showed up in 2,328 sessions, roughly one in four. That's a bulk action workflow that didn't exist in the old version. The redesign also created a new operator behaviour, adopted at scale within the first 30 days.
+            The most telling number: <strong>Group AC Power ON/OFF</strong> showed up in <strong>2,328 sessions</strong>, roughly <strong>one in four</strong>. That's a bulk action workflow that didn't exist in the old version. The redesign also created a new operator behaviour, adopted at scale within the first 30 days.
           </p>
           <p>Crash rates stayed negligible throughout the rollout.</p>
           <p>
-            One area flagged for the next iteration: 44% of users who reach the Devices screen don't complete a device search, suggesting device discoverability still needs work at scale.
+            One area flagged for the next iteration: <strong>44%</strong> of users who reach the Devices screen don't complete a device search, suggesting device discoverability still needs work at scale.
           </p>
         </section>
       </div>

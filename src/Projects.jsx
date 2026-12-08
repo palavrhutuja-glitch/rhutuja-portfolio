@@ -23,7 +23,7 @@ const PROJECTS = [
     title: "Just Go Fix — Designing Trust From Zero",
     tags: ["Home Services", "B2C", "Mobile"],
     body: "Designed a home services booking app, building first-time user trust in a market still finding its shape.",
-    image: "/images/projects/justgofix.png",
+    image: "/images/projects/justgofix.png?v=2",
   },
 ];
 
@@ -438,8 +438,8 @@ export default function Projects({ onOpen }) {
             <article
               key={project.id}
               id={project.id}
-              className={project.id === "circolife" ? "project-card is-linked" : "project-card"}
-              onClick={project.id === "circolife" ? () => onOpen?.(project.id) : undefined}
+              className={project.id === "airexpert" ? "project-card" : "project-card is-linked"}
+              onClick={project.id === "airexpert" ? undefined : () => onOpen?.(project.id)}
             >
               <div className="project-media">
                 <img src={project.image} alt="" />
@@ -457,7 +457,7 @@ export default function Projects({ onOpen }) {
                   type="button"
                   onClick={(event) => {
                     event.stopPropagation();
-                    if (project.id === "circolife") onOpen?.(project.id);
+                    if (project.id !== "airexpert") onOpen?.(project.id);
                   }}
                 >
                   View case study

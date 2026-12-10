@@ -1,4 +1,5 @@
 import { useState } from "react";
+import StudyNextRead from "./StudyNextRead.jsx";
 
 function Shot({ src, alt, zoom = true }) {
   return (
@@ -38,7 +39,7 @@ function FlowCompare({ newSrc, oldSrc, newAlt, oldAlt, zoom = true }) {
   );
 }
 
-export default function Circolife({ onBack }) {
+export default function Circolife({ onBack, onOpen }) {
   return (
     <article className="study">
       <div className="study-inner">
@@ -50,6 +51,31 @@ export default function Circolife({ onBack }) {
         <header className="study-header">
           <h1>Circolife — From device monitor to operational command center</h1>
         </header>
+
+        <dl className="study-facts">
+          <div>
+            <dt>Role</dt>
+            <dd>UI/UX Designer (solo), working directly with the Chief Development Officer (CDO)</dd>
+          </div>
+          <div>
+            <dt>Platform</dt>
+            <dd>Mobile (Android & iOS)</dd>
+          </div>
+          <div>
+            <dt>Responsibilities</dt>
+            <dd>
+              Discovery, information architecture, UX flows, interaction design, UI design, and developer handoff
+            </dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Live</dd>
+          </div>
+          <div>
+            <dt>Primary Users</dt>
+            <dd>Business owners and operators managing multiple ACs across locations</dd>
+          </div>
+        </dl>
 
         <Shot src="/images/circolife/cover.png" alt="AC fleet control at scale" zoom={false} />
 
@@ -239,6 +265,8 @@ On Devices, each location header has a menu for location-level settings, like se
             One area flagged for the next iteration: <strong>44%</strong> of users who reach the Devices screen don't complete a device search, suggesting device discoverability still needs work at scale.
           </p>
         </section>
+
+        <StudyNextRead currentId="circolife" onOpen={onOpen} />
       </div>
     </article>
   );

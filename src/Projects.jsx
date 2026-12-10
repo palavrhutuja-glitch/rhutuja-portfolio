@@ -1,31 +1,5 @@
 import { useEffect, useRef } from "react";
-
-const PROJECTS = [
-  {
-    id: "circolife",
-    note: "Cool job. Literally. Gotta read.",
-    title: "Circolife — From device monitor to operational command center",
-    tags: ["Enterprise", "B2B", "Mobile"],
-    body: "Redesigned the IA for enterprise AC fleets. Now used by 4,600+ operators, with 1 in 4 sessions running a bulk device action.",
-    image: "/images/projects/circolife.png",
-  },
-  {
-    id: "airexpert",
-    note: "‘I love filling forms!’ said no one ever",
-    title: "AirExpert — The Form Was the Flaw",
-    tags: ["Field Ops", "Internal Tool", "Mobile"],
-    body: "Manual follow-up on field submissions dropped from ~60% to 15–20%.",
-    image: "/images/projects/airexpert.png",
-  },
-  {
-    id: "justgofix",
-    note: "Tap. Book. Relax.",
-    title: "Just Go Fix — Designing Trust From Zero",
-    tags: ["Home Services", "B2C", "Mobile"],
-    body: "Designed a home services booking app, building first-time user trust in a market still finding its shape.",
-    image: "/images/projects/justgofix.png?v=2",
-  },
-];
+import { PROJECTS } from "./projects.js";
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -438,8 +412,8 @@ export default function Projects({ onOpen }) {
             <article
               key={project.id}
               id={project.id}
-              className={project.id === "airexpert" ? "project-card" : "project-card is-linked"}
-              onClick={project.id === "airexpert" ? undefined : () => onOpen?.(project.id)}
+              className="project-card is-linked"
+              onClick={() => onOpen?.(project.id)}
             >
               <div className="project-media">
                 <img src={project.image} alt="" />
@@ -457,7 +431,7 @@ export default function Projects({ onOpen }) {
                   type="button"
                   onClick={(event) => {
                     event.stopPropagation();
-                    if (project.id !== "airexpert") onOpen?.(project.id);
+                    onOpen?.(project.id);
                   }}
                 >
                   View case study

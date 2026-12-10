@@ -4,6 +4,8 @@ import Projects from "./Projects.jsx";
 import About from "./About.jsx";
 import Circolife from "./Circolife.jsx";
 import JustGoFix from "./JustGoFix.jsx";
+import AirExpert from "./AirExpert.jsx";
+import { CASE_STUDY_IDS } from "./projects.js";
 
 export default function App() {
   const [study, setStudy] = useState(null);
@@ -24,15 +26,23 @@ export default function App() {
 
   const openStudy = (id) => {
     returnTo.current = id;
-    setStudy(id);
+    if (CASE_STUDY_IDS.has(id)) {
+      setStudy(id);
+    } else {
+      setStudy(null);
+    }
   };
 
   if (study === "circolife") {
-    return <Circolife onBack={() => setStudy(null)} />;
+    return <Circolife onBack={() => setStudy(null)} onOpen={openStudy} />;
   }
 
   if (study === "justgofix") {
-    return <JustGoFix onBack={() => setStudy(null)} />;
+    return <JustGoFix onBack={() => setStudy(null)} onOpen={openStudy} />;
+  }
+
+  if (study === "airexpert") {
+    return <AirExpert onBack={() => setStudy(null)} onOpen={openStudy} />;
   }
 
   return (

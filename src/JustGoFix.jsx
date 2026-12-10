@@ -1,3 +1,5 @@
+import StudyNextRead from "./StudyNextRead.jsx";
+
 function Shot({ src, alt }) {
   return (
     <figure className="study-shot">
@@ -6,7 +8,7 @@ function Shot({ src, alt }) {
   );
 }
 
-export default function JustGoFix({ onBack }) {
+export default function JustGoFix({ onBack, onOpen }) {
   return (
     <article className="study">
       <div className="study-inner">
@@ -157,6 +159,8 @@ export default function JustGoFix({ onBack }) {
             <strong>You can still be user-centered without research to prove it.</strong> I reasoned my way to these decisions instead of testing my way there. Not ideal, but it's still designing with the user in mind, just with less certainty than I'd like.
           </p>
         </section>
+
+        <StudyNextRead currentId="justgofix" onOpen={onOpen} />
       </div>
     </article>
   );

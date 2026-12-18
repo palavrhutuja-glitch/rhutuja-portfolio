@@ -101,7 +101,6 @@ export default function About() {
     const paragraphs = [...copy.querySelectorAll("p")];
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
-    let settled = 0;
 
     const place = (now) => {
       const width = pin.clientWidth;
@@ -123,10 +122,9 @@ export default function About() {
       const lottieH = 1080 * lottieScale;
       const lottieW = 1920 * lottieScale;
       // The frame is mostly empty above the drawing. Size the blue box to the
-      // copy plus her figure, and seat the animation on the bottom of that box.
-      // Once the wave has settled she is smaller, so the box tightens with her.
+      // copy plus her full figure, and keep that height for the whole animation.
       const haloRoom = narrow ? 16 : 36;
-      const figure = portraitHeight * mix(1, 0.86, settled);
+      const figure = portraitHeight;
       const pinHeight = Math.round(copyBottom + gap + haloRoom + figure);
       const lottieTop = pinHeight - lottieH;
       pin.style.height = `${pinHeight}px`;
@@ -164,7 +162,6 @@ export default function About() {
       const grow = smoothstep(0.16, 0.72, reveal);
       const haloSpan = Math.max(1, view * 2.2);
       const haloClock = reduced ? 1 : clamp((past - revealSpan * 0.75) / haloSpan, 0, 1);
-      settled = smoothstep(0.4, 0.85, haloClock);
       const slide = smoothstep(0.58, 0.8, haloClock);
       const anchorX = mix(emergeX, portraitWidth * 0.5 + width * 0.04, slide);
       const anchorY = restingFaceY;

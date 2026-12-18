@@ -153,8 +153,8 @@ export default function Circolife({ onBack, onOpen }) {
             The dedicated Devices section was chosen as it created a hard separation between monitoring (Home) and management (Devices). <strong>This made navigation predictable and ensured the product could scale to hundreds of devices without requiring structural redesign later.</strong>
           </p>
           <FlowCompare
-            newSrc="/images/circolife/decision-1-new.png?v=2"
-            oldSrc="/images/circolife/decision-1-old.png?v=2"
+            newSrc="/images/circolife/decision-1-new.png?v=3"
+            oldSrc="/images/circolife/decision-1-old.png?v=3"
             newAlt="Devices"
             oldAlt="Home Screen"
           />
@@ -174,7 +174,7 @@ export default function Circolife({ onBack, onOpen }) {
           <p>
             Devices were organised under location headers, with devices nested within each site. This gave operators instant spatial context and made site-level actions a natural next step.
           </p>
-          <Shot src="/images/circolife/decision-2.png" alt="Devices Screen" />
+          <Shot src="/images/circolife/decision-2.png?v=3" alt="Devices Screen" />
 
           <h3>3. How should bulk actions be exposed?</h3>
           <p>
@@ -189,8 +189,8 @@ On Devices, each location header has a menu for location-level settings, like se
           <p>
             Keeping these separate was intentional. <strong>Fleet-wide actions belong on Home, where operators are already scanning status. Site-level settings belong on Devices, where operators are already in management mode.</strong> Same bulk idea, two different scopes, two different contexts.
           </p>
-          <Shot src="/images/circolife/decision-3-home.png" alt="Home location selection and Control Hub" />
-          <Shot src="/images/circolife/decision-3-devices.png" alt="Group action on a location" />
+          <Shot src="/images/circolife/decision-3-home.png?v=3" alt="Home location selection and Control Hub" />
+          <Shot src="/images/circolife/decision-3-devices.png?v=3" alt="Group action on a location" />
         </section>
 
         <section className="study-block">

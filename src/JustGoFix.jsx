@@ -48,7 +48,7 @@ export default function JustGoFix({ onBack, onOpen }) {
           </div>
         </dl>
 
-        <Shot src="/images/justgofix/cover.png" alt="On-demand home repair, 0 to 1" />
+        <Shot src="/images/justgofix/cover.png?v=2" alt="On-demand home repair, 0 to 1" />
 
         <section className="study-block">
           <h2>Introduction</h2>

@@ -156,7 +156,7 @@ function contentRail(width) {
   const narrow = width <= 800;
   const face = narrow ? 60 : 84;
   const gutter = narrow ? 24 : 64;
-  const frame = Math.min(width - gutter * 2, 960);
+  const frame = Math.min(width - gutter * 2, 1200);
   const frameRight = (width - frame) / 2 + frame;
   return frameRight - face / 2 - (narrow ? 12 : 20);
 }

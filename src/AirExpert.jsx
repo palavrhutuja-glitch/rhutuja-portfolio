@@ -1,12 +1,9 @@
 import StudyNextRead from "./StudyNextRead.jsx";
 
-function Placeholder({ label }) {
+function Shot({ src, alt }) {
   return (
-    <figure className="study-shot study-placeholder">
-      <div className="study-placeholder-frame">
-        <span className="study-placeholder-label">Image placeholder</span>
-        <p>{label}</p>
-      </div>
+    <figure className="study-shot">
+      <img src={src} alt={alt} />
     </figure>
   );
 }
@@ -49,7 +46,7 @@ export default function AirExpert({ onBack, onOpen }) {
           </div>
         </dl>
 
-        <Placeholder label="Cover — a cellphone leaning against a wall; hero with phones and “Data entry without the errors.”" />
+        <Shot src="/images/airexpert/cover.png?v=3" alt="Field tech workflow redesigned" />
 
         <section className="study-block">
           <h2>Introduction</h2>
@@ -62,7 +59,10 @@ export default function AirExpert({ onBack, onOpen }) {
           <p>
             This project was about designing a mobile app flow that would bring structure and accountability to every technician visit — a guided, gated experience that made doing the job correctly the easiest option, not the hardest.
           </p>
-          <Placeholder label="Context photo — operations stress at a laptop alongside a field technician at an AC unit." />
+          <Shot
+            src="/images/airexpert/introduction.jpg"
+            alt="A technician stuck in a spreadsheet report, beside the same work done on the phone in the field"
+          />
         </section>
 
         <section className="study-block">
@@ -77,6 +77,10 @@ export default function AirExpert({ onBack, onOpen }) {
           <p>
             <strong>The asset database was unreliable.</strong> Without serial number logging at point of service, AC units were being serviced with no record of which physical machine was touched. Service history, warranties, repeat issues — all untraceable.
           </p>
+          <Shot
+            src="/images/airexpert/persona.png"
+            alt="User persona for Rajan Kadam, an AC service and repair technician in Mumbai"
+          />
         </section>
 
         <section className="study-block">
@@ -119,7 +123,10 @@ export default function AirExpert({ onBack, onOpen }) {
           <p>
             This also gave the first-visit photo requirement a clearer purpose. The first-visit photos become the reference every future technician gets.
           </p>
-          <Placeholder label="First visit vs. repeat visit — Customer Info screens side by side." />
+          <Shot
+            src="/images/airexpert/first-repeat.png"
+            alt="First visit shows only the address. Repeat visit adds site photos, instructions, and Open in Maps"
+          />
 
           <h3>3. Barcode scan as a gate</h3>
           <p>
@@ -134,7 +141,10 @@ export default function AirExpert({ onBack, onOpen }) {
           <p>
             There's a manual entry option, but only as a fallback for when scanning fails. It's intentionally secondary; scanning the actual unit is the easiest path, while edge cases still have a way forward. Either way, the technician can't proceed without verifying the unit.
           </p>
-          <Placeholder label="Barcode scan sequence — task list, unit list, scanning interface, success state." />
+          <Shot
+            src="/images/airexpert/barcode.png"
+            alt="Barcode gate: start a unit, scan, verify the serial number, then proceed to photos"
+          />
 
           <h3>4. One architecture for two visit types</h3>
           <p>
@@ -143,7 +153,10 @@ export default function AirExpert({ onBack, onOpen }) {
           <p>
             Instead of building two separate flows, and two mental models for technicians who handle both, I built one shared architecture that branches only where the journeys actually differ. The app reads the task type and adjusts. The technician never has to configure anything.
           </p>
-          <Placeholder label="Architecture diagram — shared flow branching into routine service and breakdown call paths." />
+          <Shot
+            src="/images/airexpert/architecture.png"
+            alt="One shared task flow that branches into routine service and breakdown calls"
+          />
         </section>
 
         <section className="study-block">
@@ -167,7 +180,6 @@ export default function AirExpert({ onBack, onOpen }) {
           </p>
           <p><strong>After Photos</strong> → Post-service state before unit can be marked complete.</p>
           <p><strong>Submit</strong> → Full visit summary. One tap sends the complete validated record.</p>
-          <Placeholder label="End-to-end flow diagram — task list through submit." />
         </section>
 
         <section className="study-block">

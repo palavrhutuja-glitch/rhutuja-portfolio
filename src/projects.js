@@ -5,7 +5,7 @@ export const PROJECTS = [
     title: "Circolife — From device monitor to operational command center",
     tags: ["Enterprise", "B2B", "Mobile"],
     body: "Redesigned the IA for enterprise AC fleets. Now used by 4,600+ operators, with 1 in 4 sessions running a bulk device action.",
-    image: "/images/projects/circolife.png",
+    image: "/images/projects/circolife.png?v=3",
   },
   {
     id: "airexpert",
@@ -13,7 +13,7 @@ export const PROJECTS = [
     title: "AirExpert — The Form Was the Flaw",
     tags: ["Field Ops", "Internal Tool", "Mobile"],
     body: "Manual follow-up on field submissions dropped from ~60% to 15–20%.",
-    image: "/images/projects/airexpert.png",
+    image: "/images/projects/airexpert.png?v=3",
   },
   {
     id: "justgofix",
@@ -21,7 +21,7 @@ export const PROJECTS = [
     title: "Just Go Fix — Designing Trust From Zero",
     tags: ["Home Services", "B2C", "Mobile"],
     body: "Designed a home services booking app, building first-time user trust in a market still finding its shape.",
-    image: "/images/projects/justgofix.png?v=2",
+    image: "/images/projects/justgofix.png?v=3",
   },
 ];
 

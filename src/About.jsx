@@ -125,7 +125,10 @@ export default function About() {
       // copy plus her full figure, and keep that height for the whole animation.
       const haloRoom = narrow ? 16 : 36;
       const figure = portraitHeight;
-      const pinHeight = Math.round(copyBottom + gap + haloRoom + figure);
+      const contentHeight = Math.round(copyBottom + gap + haloRoom + figure);
+      // On smaller screens the blue box stays with the text and her figure.
+      // Stretching it to the viewport leaves a blank band between them.
+      const pinHeight = narrow ? contentHeight : Math.max(contentHeight, window.innerHeight);
       const lottieTop = pinHeight - lottieH;
       pin.style.height = `${pinHeight}px`;
       const height = pin.clientHeight;
@@ -147,6 +150,14 @@ export default function About() {
       line.style.strokeDashoffset = "0";
 
       const length = line.getTotalLength();
+      if (narrow) {
+        const meetAt = Math.min(view * 0.42, view - 160);
+        const haloDone = length / 0.72 + view * 0.85 * 0.75 + view * 2.2 - meetAt;
+        const sectionHeight = Math.round(haloDone + pinHeight + view * 0.08);
+        if (Math.abs(section.offsetHeight - sectionHeight) > 2) section.style.height = `${sectionHeight}px`;
+      } else if (section.style.height) {
+        section.style.height = "";
+      }
       // One pace for the drop, the corner, and the straight line, so the turn
       // does not stall and then jump.
       const meet = Math.min(view * 0.42, view - 160);
@@ -184,12 +195,25 @@ export default function About() {
       portrait.style.transformOrigin = "50% 36%";
       portrait.style.transform = `translate(${anchorX}px, ${anchorY}px) translate(-50%, -36%) scale(${portraitScale})`;
       const handoff = smoothstep(0, 0.1, haloClock);
-      portrait.style.opacity = String((ride >= 0.999 ? become : 0) * (1 - handoff));
+      const hello = document.getElementById("hello");
+      const pinBox = pin.getBoundingClientRect();
+      const helloTop = hello ? hello.getBoundingClientRect().top : view;
+      const turnStart = view;
+      const turnEnd = pinBox.height >= view - 2 ? view * 0.66 : pinBox.bottom;
+      const turn = hello && haloClock >= 0.999
+        ? smoothstep(0, 1, clamp((turnStart - helloTop) / Math.max(1, turnStart - turnEnd), 0, 1))
+        : 0;
+      const bustOut = smoothstep(0, 0.42, turn);
+      portrait.style.opacity = String((ride >= 0.999 ? become : 0) * (1 - handoff) * (1 - bustOut));
       stage.style.width = `${lottieW}px`;
       stage.style.height = `${lottieH}px`;
       stage.style.transform = `translate(${width / 2 - 960 * lottieScale}px, ${lottieTop}px)`;
-      stage.style.opacity = String(ride >= 0.999 ? handoff : 0);
+      stage.style.opacity = String((ride >= 0.999 ? handoff : 0) * (1 - bustOut));
       halo.goToAndStop(reduced ? 330 : haloClock * 330, true);
+      pin.dataset.girlX = String(pinBox.left + width / 2 + (330 - 960) * lottieScale);
+      pin.dataset.girlFeet = String(pinBox.top + height);
+      pin.dataset.girlW = String(620 * 0.713 * lottieScale);
+      pin.dataset.turn = String(turn);
 
       const orbitRx = Math.min(width * (narrow ? 0.42 : 0.32), portraitWidth * 0.95);
       const orbitRy = Math.max(28, portraitHeight * (narrow ? 0.12 : 0.14));
@@ -212,13 +236,13 @@ export default function About() {
       let waveD = "";
       if (release < 0.55) {
         waveD = `M ${(orbitCx - orbitRx).toFixed(1)} ${orbitCy.toFixed(1)} A ${orbitRx.toFixed(1)} ${orbitRy.toFixed(1)} 0 1 1 ${(orbitCx + orbitRx).toFixed(1)} ${orbitCy.toFixed(1)} A ${orbitRx.toFixed(1)} ${orbitRy.toFixed(1)} 0 1 1 ${(orbitCx - orbitRx).toFixed(1)} ${orbitCy.toFixed(1)}`;
-        wave.style.opacity = String(ring);
+        wave.style.opacity = String(ring * (1 - bustOut));
       } else {
         for (let step = 0; step <= 28; step += 1) {
           const spot = wavePoint(step / 28);
           waveD += `${step === 0 ? "M" : "L"} ${spot.x.toFixed(1)} ${spot.y.toFixed(1)} `;
         }
-        wave.style.opacity = String(smoothstep(0.5, 0.72, release));
+        wave.style.opacity = String(smoothstep(0.5, 0.72, release) * (1 - bustOut));
       }
       wave.setAttribute("d", waveD);
 
@@ -349,7 +373,7 @@ export default function About() {
         icon.style.zIndex = fromHead > portraitWidth * portraitScale * 0.2 ? "3" : "1";
         const present = item.moon ? release : reduced ? 1 : smoothstep(0, 0.03, haloClock);
         const clutter = narrow && (item.spark || item.dot) ? 1 - smoothstep(0.15, 0.5, release) : 1;
-        icon.style.opacity = String(present * twinkle * clutter);
+        icon.style.opacity = String(present * twinkle * clutter * (1 - bustOut));
       });
 
       const titleIn = rise(clamp((view - aboutTop) / (view * 0.4), 0, 1));

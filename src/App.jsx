@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Hero from "./Hero.jsx";
 import Projects from "./Projects.jsx";
 import About from "./About.jsx";
+import Contact from "./Contact.jsx";
 import Circolife from "./Circolife.jsx";
 import JustGoFix from "./JustGoFix.jsx";
 import AirExpert from "./AirExpert.jsx";
@@ -50,6 +51,7 @@ export default function App() {
       <Hero />
       <Projects onOpen={openStudy} />
       <About />
+      <Contact />
     </main>
   );
 }

@@ -192,32 +192,34 @@ export default function Hero() {
 
       const floor = 8;
       const pad = 12;
-      const character = obstacles[0];
-      const textRight = Math.max(obstacles[1].right, obstacles[2].right);
-      const textLeft = Math.min(obstacles[1].left, obstacles[2].left);
+      const faceBox = {
+        left: faceLeft,
+        right: faceRight,
+        top: faceTop,
+        bottom: faceTop + faceSize,
+      };
+      // Stay beside the face. A slot next to the headline can land in the far corner on a wide screen.
       const options = [
-        { tail: "left", left: origin.x + faceSize * 0.28, top: faceTop - bubbleHeight - 6 },
-        { tail: "right", left: origin.x - bubbleWidth - faceSize * 0.12, top: faceTop - bubbleHeight - 6 },
-        { tail: "left", left: faceRight + 8, top: origin.y - bubbleHeight * 0.85 },
-        { tail: "right", left: faceLeft - bubbleWidth - 8, top: origin.y - bubbleHeight * 0.85 },
-        { tail: "left", left: textRight + 12, top: obstacles[2].top },
-        { tail: "right", left: textLeft - bubbleWidth - 12, top: obstacles[2].top },
+        { tail: "left", left: faceRight + 12, top: origin.y - bubbleHeight * 0.55, beside: true },
+        { tail: "right", left: faceLeft - bubbleWidth - 12, top: origin.y - bubbleHeight * 0.55, beside: true },
+        { tail: "left", left: faceRight + 12, top: faceTop - bubbleHeight - 10, beside: false },
+        { tail: "right", left: faceLeft - bubbleWidth - 12, top: faceTop - bubbleHeight - 10, beside: false },
       ];
 
       const scored = options.map((option) => {
-        const minTop = option.top < character.top ? pad : floor;
         let left = clamp(option.left, pad, Math.max(pad, width - bubbleWidth - pad));
-        let top = clamp(option.top, minTop, Math.max(minTop, height - bubbleHeight - pad));
+        let top = clamp(option.top, pad, Math.max(pad, height - bubbleHeight - pad));
         const box = { left, top, right: left + bubbleWidth, bottom: top + bubbleHeight };
         const textOverlap = overlapArea(box, obstacles[1]) + overlapArea(box, obstacles[2]);
-        const portraitOverlap = overlapArea(box, obstacles[0]);
-        const overlap = textOverlap * 30 + portraitOverlap;
+        const faceOverlap = overlapArea(box, faceBox);
         const shift = Math.abs(left - option.left) + Math.abs(top - option.top);
+        const distance = Math.hypot(left + bubbleWidth / 2 - origin.x, top + bubbleHeight / 2 - origin.y);
         const room = option.tail === "left" ? width - faceRight : faceLeft;
-        return { ...option, left, top, overlap, shift, room };
+        const clear = option.beside && shift < 1 && faceOverlap === 0 ? 0 : 1;
+        return { ...option, left, top, textOverlap, faceOverlap, shift, distance, room, clear };
       });
 
-      scored.sort((a, b) => a.overlap - b.overlap || a.shift - b.shift || b.room - a.room);
+      scored.sort((a, b) => a.clear - b.clear || a.faceOverlap - b.faceOverlap || a.textOverlap - b.textOverlap || a.shift - b.shift || b.room - a.room || a.distance - b.distance);
       const best = scored[0];
       if (!bubbleShift || bubbleShift.label !== bubble.textContent) {
         bubbleShift = {
